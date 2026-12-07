@@ -216,6 +216,23 @@ const engine = new Engine(GODOT_CONFIG);
 	}
 }());
 		</script>
-	</body>
+	<script>
+if ('serviceWorker' in navigator) {
+	navigator.serviceWorker.getRegistration().then(function (reg) {
+		if (!reg) { return; }
+		var go = function (w) { if (w) { w.postMessage('update'); } };
+		if (reg.waiting) { go(reg.waiting); }
+		reg.addEventListener('updatefound', function () {
+			var w = reg.installing;
+			if (!w) { return; }
+			w.addEventListener('statechange', function () {
+				if (w.state === 'installed' && navigator.serviceWorker.controller) { go(w); }
+			});
+		});
+		reg.update();
+	}).catch(function () {});
+}
+</script>
+</body>
 </html>
 
