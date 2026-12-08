@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796732429|3478547';
+const CACHE_VERSION = '1796733543|4513178';
 /** @type {string} */
 const CACHE_PREFIX = 'QuarterView-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
